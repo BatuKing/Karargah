@@ -104,11 +104,13 @@ button:active{transform:translateY(1px)}
 .abc{flex:0 0 auto;margin-right:10px;font:800 11px/1 var(--mono);padding:8px 10px;border:1px solid var(--steelL);border-radius:3px;color:var(--steelT);background:var(--steelD)}
 .ckb{display:flex;gap:11px;align-items:center;width:100%;margin-top:10px;padding:12px 11px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg);font:700 11.5px/1.3 var(--sans);letter-spacing:.08em;color:#c3c8d0}
 .ckb.on{border-color:var(--goldL);background:var(--goldD);color:var(--tx)}.ckb:disabled,.ck:disabled{opacity:.45}
-.met{margin:12px 0 16px}.met .mh{display:flex;justify-content:space-between;align-items:baseline;font:700 10px/1 var(--mono);letter-spacing:.1em;color:var(--mut)}
+.met{margin:12px 0 22px}.met .mh{display:flex;justify-content:space-between;align-items:baseline;font:700 10px/1 var(--mono);letter-spacing:.1em;color:var(--mut)}
 .met .mh b{font-size:13px;color:var(--tx);letter-spacing:0}.mtr{position:relative;height:6px;background:var(--raise);margin-top:8px}
 .mtr>span{position:absolute;left:0;top:0;bottom:0;background:var(--steel)}.mtr>span.full{background:var(--gold)}
 .mtr i{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
 .mtr i::after{content:attr(data-l);position:absolute;top:13px;left:0;transform:translateX(-50%);font:700 8.5px/1 var(--mono);color:var(--dim);white-space:nowrap}
+.mtr em{position:absolute;top:-3px;bottom:-3px;background:rgba(212,175,55,.2);border-left:1px solid var(--mut);border-right:1px solid var(--mut)}
+.mtr em::after{content:attr(data-l);position:absolute;top:13px;left:50%;transform:translateX(-50%);font:700 8.5px/1 var(--mono);color:var(--dim);white-space:nowrap}
 .bk{margin-top:11px;padding:10px 11px;border:1px solid var(--line);border-radius:3px;background:var(--bg)}.bk .bt{font:700 14px/1.3 var(--sans);margin-top:5px}.bk .btn{margin-top:10px;width:100%}
 .tools{display:flex;gap:6px;margin-top:11px}
 .tl{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 6px;border:1px solid var(--line2);border-radius:var(--r);background:var(--raise);font:700 10px/1.25 var(--sans);letter-spacing:.1em;text-align:center}
@@ -151,7 +153,7 @@ button:active{transform:translateY(1px)}
 .sun{border-color:var(--goldL);background:var(--goldD)}.sun b{color:var(--gold)}.sgg{margin:11px 0 0}
 .btn.amb{background:var(--ambD);border-color:var(--ambL);color:var(--amb)}.btn.amb.on{background:var(--amb);border-color:var(--amb);color:#15120a}
 .big.ml{font-size:32px;color:var(--amb)}
-.wd.ml{border-color:var(--ambL)}.wd.ml .m span{background:var(--amb)}.wd.ml .p{color:var(--amb)}.wd.lg .dd{color:var(--mut)}
+.wd.ml{border-color:var(--ambL)}.wd.ml .m span{background:var(--amb)}.wd.ml .p{color:var(--amb)}.wd.v1 .dd{color:var(--mut)}
 .cap{border-left:3px solid var(--line2)}
 .cap.dn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-left-color:var(--gold);font:700 10.5px/1.3 var(--mono);color:var(--mut);letter-spacing:.06em;text-align:left}
 .ftm{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:9px 10px;margin-bottom:10px}
@@ -218,7 +220,7 @@ button:active{transform:translateY(1px)}
 .sltl{display:grid;gap:6px;margin-top:14px}
 .slr{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center;width:100%;font:700 9.5px/1 var(--mono);color:var(--dim)}
 .slt{position:relative;display:block;height:10px;background:var(--raise)}
-.slt b{position:absolute;top:0;bottom:0;background:var(--line2)}.slt b.g{background:var(--gold)}.slt b.s{background:var(--steel)}.slt b.r{background:var(--red)}
+.slt b{position:absolute;top:0;bottom:0;background:#525c70}.slt b.g{background:var(--gold)}.slt b.s{background:var(--steel)}.slt b.r{background:var(--red)}
 .slt i{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--tx);opacity:.5}.slt u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--gold);opacity:.7}
 .slax{display:flex;justify-content:space-between;margin:7px 0 0 54px;font:700 8.5px/1 var(--mono);color:var(--dim)}
 .svg{display:block;width:100%;height:auto;margin-top:8px}
@@ -335,9 +337,10 @@ const DEFAULT_HABITS=[
 {id:'h2',kind:'mirror',identity:'Etkileyici Hatip',time:'Sabah · Ayna karşısı',action:'Dil & Ayna İdmanı (2 Aşamalı)',full:'Aşama 1 İngilizce-Türkçe çeviri hitabeti + Aşama 2 "Yakala-Kaldır-Konuş".',min:'İki aşamanın kısa versiyonu.',audit:'Teknik denetim skoru etkilemez; zayıf halkayı gösterir.',subs:H2SUBS.slice(),mMin:5,mFull:12},
 {id:'h3',kind:'focus',metric:'math',identity:'Stratejik Zihin',time:'11:00 – 16:00',action:'DGS Matematik',full:'Odaklı masa başı matematik (2 × 30 dk tur).',min:'Kesintisiz matematik.',audit:'Soru sayısına değil, pürdikkat süreye sadık kalındı mı?',subs:[],mMin:20,mFull:60,pMin:10,pFull:20},
 {id:'h8',kind:'focus',metric:'key',identity:'B Planı Zırhı',time:'11:00 – 16:00',action:'Q Klavye · 150–160 Net Kelime',full:'Q klavye çalışması + 3 dk net kelime testi.',min:'Q klavye çalışması.',audit:'3 dakikalık net kelime ölçüldü mü?',subs:[],mMin:15,mFull:45,pMin:5,pFull:15},
-{id:'h4',kind:'body',identity:'Çelik Beden & Estetik',time:'Sabah + 16:00 – 18:30',action:'Postür · A/B Antrenman · Temiz Beslenme',full:'3 maddenin üçü (3/3).',min:'3 maddenin ikisi (2/3).',audit:'Omurga dikliği ve fiziksel disiplin korundu mu?',subs:[]},
+{id:'h4',kind:'body',identity:'Çelik Beden & Estetik',time:'Sabah + 16:00 – 18:30',action:'Postür · A/B Antrenman · Temiz Beslenme',full:'',min:'',audit:'Omurga dikliği ve fiziksel disiplin korundu mu?',subs:[]},
 {id:'h5',kind:'read',metric:'pages',identity:'Büyüklerin Öğrencisi',time:'20:00 – 22:00',action:'Eritme Listesi → Napolyon',full:'Pürdikkat kitap okuma.',min:'Kısa okuma.',audit:'Eldeki kitaplar sırayla eritiliyor mu?',subs:[],mMin:15,mFull:60,pMin:5,pFull:15},
-{id:'h7',kind:'sleep',identity:'Gece Kapanışı & Karartma',time:'',action:'Yarının Masası & Karartma',full:'Masa/ekran hazır + karartma TAM toleransı içinde + 0 ihlal.',min:'Karartma MİN toleransı içinde + en fazla 1 ihlal.',audit:'Karartmadan sonra ekran ve yapay ışık kesildi mi?',subs:[],tolT:10,tolM:30}];
+{id:'h7',kind:'sleep',identity:'Gece Kapanışı & Karartma',time:'',action:'Yarının Masası & Karartma',full:'',min:'',audit:'Karartmadan sonra ekran ve yapay ışık kesildi mi?',subs:[],tolT:10,tolM:30}];
+const OLD_TXT={h4:{full:'3 maddenin üçü (3/3).',min:'3 maddenin ikisi (2/3).'},h7:{full:'Masa/ekran hazır + karartma TAM toleransı içinde + 0 ihlal.',min:'Karartma MİN toleransı içinde + en fazla 1 ihlal.'}};
 
 /* ---------- yardımcılar ---------- */
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -380,7 +383,7 @@ function parseDec(s){const t=String(s==null?'':s).trim().replace(/\s/g,'').repla
 let S=null;
 const U={tab:'op',sel:null,today:null,manOpen:null,exp:{},rw:null,frontSig:'',slf:null,park:false,capOpen:false,refs:{},noV1:false,rollSnooze:0,sheetKind:'',band:false};
 const todayKey=()=>keyNow(S?S.settings.rollover:4);
-function fresh(){const T=keyNow(4);return{schema:'karargah_v2',ver:1,
+function fresh(){const T=keyNow(4);return{schema:'karargah_v2',ver:2,
 settings:{start:T,length:60,rollover:4,oneFront:false,dgs:{exam:'2027-07-18',appS:'2027-05-26',appE:'2027-06-03',late:'2027-06-15'},stage:{lv:1,since:T}},
 manifesto:DEFAULT_MANIFESTO,habits:clone(DEFAULT_HABITS),
 books:[{id:NAP_ID,title:'Napolyon - Hayatı',total:0,start:0,done:false,final:true}],
@@ -392,9 +395,10 @@ h.subs=Array.isArray(h.subs)?h.subs.map(String).filter(x=>x.trim()):[];
 ['mMin','mFull','pMin','pFull','tolT','tolM'].forEach(p=>{if(def[p]===undefined)delete h[p];else h[p]=Math.max(0,+h[p]||0);});
 if(h.tolM!==undefined)h.tolM=Math.max(h.tolT,h.tolM);
 ['identity','time','action','full','min','audit'].forEach(p=>{h[p]=String(h[p]==null?'':h[p]);});
+const o=OLD_TXT[h.id];if(o){if(h.full===o.full)h.full='';if(h.min===o.min)h.min='';}
 if(!h.identity.trim())h.identity=def.identity;return h;});}
 function normalize(o){const f=fresh();if(!o||typeof o!=='object')return f;const s=Object.assign({},f,o),os=o.settings&&typeof o.settings==='object'?o.settings:{};
-s.schema='karargah_v2';s.ver=1;s.settings=Object.assign({},f.settings,os);
+s.schema='karargah_v2';s.ver=Math.max(1,parseInt(o.ver,10)||1);s.settings=Object.assign({},f.settings,os);
 s.settings.dgs=Object.assign({},f.settings.dgs,os.dgs||{});['exam','appS','appE','late'].forEach(p=>{if(!isKey(s.settings.dgs[p]))s.settings.dgs[p]=f.settings.dgs[p];});
 s.settings.stage=Object.assign({},f.settings.stage,os.stage||{});s.settings.stage.lv=Math.min(3,Math.max(1,parseInt(s.settings.stage.lv,10)||1));
 if(!isKey(s.settings.stage.since))s.settings.stage.since=f.settings.stage.since;
@@ -403,7 +407,8 @@ s.settings.length=Math.min(365,Math.max(7,parseInt(s.settings.length,10)||60));
 const ro=parseInt(s.settings.rollover,10);s.settings.rollover=isNaN(ro)?4:Math.min(6,Math.max(0,ro));s.settings.oneFront=!!s.settings.oneFront;
 if(typeof s.manifesto!=='string'||!s.manifesto.trim())s.manifesto=DEFAULT_MANIFESTO;
 s.habits=normHabits(o.habits);
-s.books=(Array.isArray(o.books)?o.books:f.books).filter(b=>b&&b.id).map(b=>Object.assign({},b,{id:String(b.id),title:String(b.title||'Kitap'),total:Math.max(0,parseInt(b.total,10)||0),start:Math.max(0,parseInt(b.start,10)||0),done:!!b.done,final:!!b.final}));
+s.books=(Array.isArray(o.books)?o.books:f.books).filter(b=>b&&b.id).map(b=>{const x=Object.assign({},b,{id:String(b.id),title:String(b.title||'Kitap'),total:Math.max(0,parseInt(b.total,10)||0),start:Math.max(0,parseInt(b.start,10)||0),done:!!b.done,final:!!b.final});
+ if(x.cap!=null)x.cap=Math.max(0,+x.cap||0);return x;});
 if(!s.days||typeof s.days!=='object'||Array.isArray(s.days))s.days={};
 Object.keys(s.days).forEach(k=>{if(!isKey(k)||!s.days[k]||typeof s.days[k]!=='object')delete s.days[k];});
 if(!s.timer||!['h3','h8'].includes(s.timer.h)||!(+s.timer.start>0)||!isKey(s.timer.day))s.timer=null;
@@ -521,9 +526,13 @@ function bookFix(){S.books.forEach(b=>{const t=+b.total||0;if(b.auto&&(!t||bookR
 function allocDay(k){const d=S.days[k];if(!d||d.src==='v1')return;
 S.books.forEach(b=>{if(b.auto&&b.fin===k){b.done=false;delete b.auto;delete b.fin;}});
 delete d.bp;let rem=+d.pages||0;const bp={};
-for(const b of S.books){if(rem<=0)break;if(b.done)continue;const t=+b.total||0,cap=t?t-bookRead(b):Infinity;
- if(cap<=0){b.done=true;b.auto=1;b.fin=k;continue;}
- const take=Math.min(rem,cap);bp[b.id]=take;rem-=take;if(t&&take>=cap){b.done=true;b.auto=1;b.fin=k;}}
+for(const b of S.books){if(rem<=0)break;
+ const early=b.done&&b.cap!=null;
+ if(b.done&&!early)continue;
+ const lim=early?+b.cap||0:+b.total||0,room=early||lim?lim-bookRead(b):Infinity;
+ if(room<=0){if(!b.done){b.done=true;b.auto=1;b.fin=k;}continue;}
+ const take=Math.min(rem,room);bp[b.id]=take;rem-=take;
+ if(!early&&lim&&take>=room){b.done=true;b.auto=1;b.fin=k;}}
 if(Object.keys(bp).length)d.bp=bp;bookFix();}
 function rate7(){const T=todayKey();let p=0;for(let i=0;i<7;i++)p+=+D(addDays(T,-i)).pages||0;return p/7;}
 function napEta(){const r=rate7(),fi=S.books.findIndex(b=>b.final),nap=fi>=0?S.books[fi]:null;if(!nap)return null;let rem=0,unk=false;
@@ -621,7 +630,7 @@ bar.hidden=!on;}
 /* ---------- 1 · gün & ivme kartı ---------- */
 function weekStrip(k){const mon=monday(k),T=todayKey(),lo=minKey(),s0=S.settings.start;let h='';
 for(let i=0;i<7;i++){const dk=addDays(mon,i),off=dk>T||dk<lo,lg=!off&&isLeg(dk),pre=!off&&!lg&&dk<s0,ml=!off&&!pre&&isMola(dk),c=counts(dk),sc=dayScore(dk),shown=!off&&!pre&&!ml&&(dk<T||c.p<c.n);
-h+=`<button class="wd${dk===k?' sel':''}${dk===T?' td':''}${ml?' ml':''}${lg?' lg':''}" data-act="day" data-k="${dk}"${off?' disabled':''}><span class="n">${DS[i]}</span><span class="dd">${parseKey(dk).getDate()}</span><span class="m"><span style="width:${ml?100:shown?sc:0}%"></span></span><span class="p">${off||pre?'—':ml?'MOLA':lg?'v1':shown?sc+'%':'·'}</span></button>`;}
+h+=`<button class="wd${dk===k?' sel':''}${dk===T?' td':''}${ml?' ml':''}${lg?' v1':''}" data-act="day" data-k="${dk}"${off?' disabled':''}><span class="n">${DS[i]}</span><span class="dd">${parseKey(dk).getDate()}</span><span class="m"><span style="width:${ml?100:shown?sc:0}%"></span></span><span class="p">${off||pre?'—':ml?'MOLA':lg?'v1':shown?sc+'%':'·'}</span></button>`;}
 return h;}
 function renderDay(){const k=U.sel,T=todayKey(),isT=k===T,lg=isLeg(k),pre=!lg&&k<S.settings.start,ml=isMola(k),c=counts(k),z=f2Sum(),ev=evalKeys(false),mo=momentum(false),av=avgScore(ev),ce=canEd(k);
 const n=diffDays(S.settings.start,k)+1,len=S.settings.length,dm=D(k).mola;
@@ -697,7 +706,7 @@ return o.length?`<div class="bdg">${o.join('')}</div>`:'';}
 function warnLine(id,k){const T=todayKey();if(k!==T||!isF2(T)||isMola(T)||emptyRun().length>=2)return'';const p=prevActive(T);if(!p||done(st(p,id)))return'';
 if(done(st(T,id)))return'<div class="bok">✓ GERİ DÖNÜŞ — DÜNKÜ AKSATMA BUGÜN TELAFİ EDİLDİ</div>';
 return`<div class="wline">⚠ ${p===addDays(T,-1)?'Dün':esc(dateShort(p))+' günü'} aksadı — bugün en az MİNİMUM ile dön.</div>`;}
-function thTxt(h,k,w){if(h.kind==='body')return w==='f'?'3/3 madde':'2/3 madde';
+function thTxt(h,k,w){if(h.kind==='body')return w==='f'?'3/3: postür + antrenman + beslenme':'Herhangi 2/3 madde';
 if(h.kind==='sleep'){const c=slCfg(k);return w==='f'?'Masa ✓ + karartma ≤ '+hm(c.off+c.tT)+' + 0 ihlal':'Karartma ≤ '+hm(c.off+c.tM)+' + en fazla 1 ihlal';}
 const t=thr(h,k),v=w==='f'?t.fu:t.mn;
 if(h.kind==='mirror')return fmtMin(v)+' dk ('+fmtMin(v/2)+' + '+fmtMin(v/2)+')';
@@ -705,8 +714,8 @@ if(h.kind==='breath')return fmtMin(v)+' dk nefes + manifesto';
 return fmtMin(v)+(h.kind==='read'?' sayfa':' dk')+(t.pj?' · PROJE GÜNÜ':'');}
 function meterHTML(label,v,vTxt,mn,fu){const mx=Math.max(fu*1.25,mn*1.25,v,1),P=x=>(x/mx*100).toFixed(2);
 return`<div class="met"><div class="mh"><span>${label}</span><b>${vTxt}</b></div><div class="mtr"><span class="${fu&&v>=fu?'full':''}" style="width:${P(v)}%"></span>${mn?`<i style="left:${P(mn)}%" data-l="MİN ${fmtMin(mn)}"></i>`:''}${fu?`<i style="left:${P(fu)}%" data-l="TAM ${fmtMin(fu)}"></i>`:''}</div></div>`;}
-function netBar(best,bk){const mx=Math.max(170,best),P=x=>(x/mx*100).toFixed(2);
-return`<div class="met"><div class="mh"><span>REKOR ${best?best+' NET'+(bk?' · '+up(dateShort(bk)):''):'—'}</span><b>HEDEF 150–160</b></div><div class="mtr"><span class="${best>=160?'full':''}" style="width:${P(best)}%"></span><i style="left:${P(150)}%" data-l="150"></i><i style="left:${P(160)}%" data-l="160"></i></div></div>`;}
+function netBar(best,bk){const mx=Math.max(170,best),P=x=>x/mx*100,msg=best>=160?'HEDEF TAMAM':best>=150?'HEDEF BANDINDA':best?'HEDEFE '+(150-best)+' NET':'HEDEF 150–160';
+return`<div class="met"><div class="mh"><span>REKOR ${best?best+' NET'+(bk?' · '+up(dateShort(bk)):''):'—'}</span><b>${msg}</b></div><div class="mtr"><span class="${best>=160?'full':''}" style="width:${P(best).toFixed(2)}%"></span><em style="left:${P(150).toFixed(2)}%;width:${(P(160)-P(150)).toFixed(2)}%" data-l="150–160"></em></div></div>`;}
 function subs2HTML(h,d,ce){if(!h.subs.length)return'';const a=Array.isArray(d.s2)?d.s2:[],n=h.subs.filter((_,j)=>a[j]).length;
 return`<div class="subs"><div class="sh"><span class="lbl">TEKNİK DENETİM · SKORU ETKİLEMEZ</span><span class="lbl${n===h.subs.length?' g':''}">${n}/${h.subs.length}</span></div>${h.subs.map((t,j)=>`<button class="ck${a[j]?' on':''}" data-act="s2" data-j="${j}"${ce?'':' disabled'}><span class="bx"></span><span>${fmtSub(t)}</span></button>`).join('')}</div>`;}
 function bookBox(k){const b=activeBook(),d=D(k);
@@ -734,7 +743,7 @@ return o;}
 function toolsHTML(h,k){const d=D(k),isT=k===todayKey(),ce=canEd(k),dis=ce?'':' disabled';let o='';
 switch(h.kind){
 case'breath':{const t=thr(h,k),bm=(+d.breath||0)/60,mr=!!d.man;
- o=meterHTML('NEFES',bm,fmtMin(Math.round(bm*10)/10)+' dk',t.mn,t.fu)+`<div class="hint" style="margin-top:-4px">MANİFESTO: ${mr?'OKUNDU ✓':'OKUNMADI · durum için gerekli'}</div>`;
+ o=meterHTML('NEFES',bm,fmtMin(Math.round(bm*10)/10)+' dk',t.mn,t.fu)+`<div class="hint" style="margin-top:8px">MANİFESTO: ${mr?'OKUNDU ✓':'OKUNMADI · durum için gerekli'}</div>`;
  if(isT)o+=`<div class="tools"><button class="tl g" data-act="breath">▶ 4-4-6 NEFES RİTMİ</button><button class="tl${mr?' g':''}" data-act="reader">${mr?'✓ MANİFESTO':'MANİFESTOYU OKU'}</button></div>`;break;}
 case'mirror':{const t=thr(h,k),sec=+d.mir||0;
  o=meterHTML('AYNA SÜRESİ',sec/60,mmss(sec*1000),t.mn,t.fu);
@@ -781,7 +790,7 @@ function habitCard(id,k,fid){const h=hab(id),s=st(k,id),ex=!!U.exp[id],det=s===u
 let tm=h.time;if(id==='h7'){const c=slCfg(k);tm=hm(c.off)+' – '+hm(c.wake)+(c.lv?' · BASAMAK '+c.lv:' · v1 HEDEFİ');}
 const head=`<div class="hh"><div class="hn">${pad(hnum(id))}</div><div class="hid"><div class="k">KİMLİK</div><div class="nm">${esc(up(h.identity))}</div>${tm?`<div class="tm">${esc(tm)}${isNow?' <span class="chip g">SIRADAKİ</span>':''}</div>`:''}<div class="ac">${esc(h.action)}</div>${badges(h,k)}</div><div class="stk${sk?' on':''}"><b>${sk}</b><span>SERİ</span><i class="oy">${votes(id)} OY</i></div></div>`;
 let body;
-if(det)body=`<div class="tg"><div><em>TAM</em><span><b>${esc(thTxt(h,k,'f'))}</b> · ${esc(h.full)}</span></div><div class="mn"><em>MİNİMUM</em><span><b>${esc(thTxt(h,k,'m'))}</b> · ${esc(h.min)}</span></div>${h.audit?`<div class="au"><em>DENETİM</em><span>${esc(h.audit)}</span></div>`:''}</div>`+toolsHTML(h,k)+segHTML(h,k,s)+(s!==undefined||(ex&&S.settings.oneFront)?`<div class="cmp" style="justify-content:flex-end"><button class="lnk" data-act="exp" data-h="${id}">GİZLE ▴</button></div>`:'');
+if(det)body=`<div class="tg"><div><em>TAM</em><span><b>${esc(thTxt(h,k,'f'))}</b>${h.full?' · '+esc(h.full):''}</span></div><div class="mn"><em>MİNİMUM</em><span><b>${esc(thTxt(h,k,'m'))}</b>${h.min?' · '+esc(h.min):''}</span></div>${h.audit?`<div class="au"><em>DENETİM</em><span>${esc(h.audit)}</span></div>`:''}</div>`+toolsHTML(h,k)+segHTML(h,k,s)+(s!==undefined||(ex&&S.settings.oneFront)?`<div class="cmp" style="justify-content:flex-end"><button class="lnk" data-act="exp" data-h="${id}">GİZLE ▴</button></div>`:'');
 else{const u=upgInfo(h,k);body=`<div class="cmp"><span>${esc(compactTxt(h,k))}</span><span class="cr">${u?`<button class="up" data-act="upg" data-h="${id}">${esc(u)}</button>`:''}<button class="lnk" data-act="exp" data-h="${id}">DETAY ▾</button></span></div>`;}
 return`<article class="card hc st${s===undefined?'n':s}${isMola(k)?' ml':''}${isNow?' now':''}" id="hc-${id}">${head}${warnLine(id,k)}${body}</article>`;}
 function miniCard(id,k){const h=hab(id),s=st(k,id);return`<button class="card hc mini st${s===undefined?'n':s}" id="hc-${id}" data-act="exp" data-h="${id}"><span class="hn">${pad(hnum(id))}</span><span class="nm">${esc(up(h.identity))}<small>${esc(id==='h7'?stPair(S.settings.stage.lv):h.time)}</small></span>${statChip(s)}</button>`;}
@@ -803,13 +812,12 @@ if(x.h3!==undefined)info.push('Arşiv: eski DGS durumu '+(SL[x.h3]||'—'));
 if(x.h6!==undefined)info.push('Arşiv: eski Hayal Kesme '+(SL[x.h6]||'—')+(x.cut?' · '+x.cut+' kesme':''));
 if(d.note)info.push('Not: '+d.note);
 return`<div class="sec"><span class="lbl g">v1 ARŞİV KAYDI · SALT OKUNUR</span></div><div class="card">${rows}${info.length?`<div class="tg">${info.map(t=>`<div><em>v1</em><span>${esc(t)}</span></div>`).join('')}</div>`:''}<div class="hint">Bu günün durumları v1'den kilitli taşındı; kariyer oylarına ve serilere sayılır, Faz 2 ortalamalarına girmez.</div></div>`;}
-function focusPanel(){if(S.timer){const nm=S.timer.h==='h3'?'DGS MATEMATİK':'Q KLAVYE';return`<div class="ftm on"><span class="pl"></span><div class="tt">ODAK SAYACI · ${nm}<br><span>diğerini başlatmak bunu kaydedip kapatır</span></div><span class="tv" data-tick>${hms(Date.now()-S.timer.start)}</span><button class="btn sm gold" data-act="timerStop">BİTİR</button></div>`;}
-return`<div class="ftm"><div class="tt">BİRLEŞİK ODAK SAYACI<br><span>tek cephe · ekran kilitlenebilir</span></div><button class="btn sm gl" data-act="timerStart" data-h="h3">▶ DGS</button><button class="btn sm gl" style="margin-top:0" data-act="timerStart" data-h="h8">▶ KLAVYE</button></div>`;}
+function focusPanel(){return`<div class="ftm"><div class="tt">BİRLEŞİK ODAK SAYACI<br><span>tek cephe · ekran kilitlenebilir</span></div><button class="btn sm gl" data-act="timerStart" data-h="h3">▶ DGS</button><button class="btn sm gl" style="margin-top:0" data-act="timerStart" data-h="h8">▶ KLAVYE</button></div>`;}
 function renderBlocks(){const k=U.sel,T=todayKey(),el=$('#opBlocks');
 if(isLeg(k)){el.innerHTML=legacyView(k);return;}
 if(k<S.settings.start){el.innerHTML=`<div class="sec"><span class="lbl g">CEPHELER</span></div><div class="card"><div class="hint" style="margin:0">${k===T?'Faz 2 başlangıcı '+esc(dateLong(S.settings.start))+'. Tarihi Ayarlar › Kamp Ayarları bölümünden değiştirebilirsin.':'Faz 2 öncesi gün · v1 kaydı yok.'}</div></div>`;return;}
 const isT=k===T,f=isT&&!isMola(T)?nextFront():null,fid=f?f.id:null,one=isT&&S.settings.oneFront&&!!fid;let h='';
-BLOCKS.forEach(b=>{h+=`<div class="blk"><b>BLOK ${b.n} · ${b.name}</b><span>${esc(b.time)}</span></div>`;if(b.n==='II'&&isT)h+=focusPanel();
+BLOCKS.forEach(b=>{h+=`<div class="blk"><b>BLOK ${b.n} · ${b.name}</b><span>${esc(b.time)}</span></div>`;if(b.n==='II'&&isT&&!S.timer)h+=focusPanel();
 b.ids.forEach(id=>{h+=id==='cap'?capCard(k,one&&fid!=='cap'):(one&&id!==fid&&!U.exp[id]?miniCard(id,k):habitCard(id,k,fid));});});
 el.innerHTML=h;}
 function renderPark(){const k=U.sel,d=D(k),ce=canEd(k),has=!!(d.note&&d.note.trim());
@@ -826,7 +834,7 @@ function switchTab(t){U.tab=t;$$('.tab').forEach(x=>x.classList.toggle('on',x.id
 function goDay(k){const T=todayKey();if(!k||k>T)k=T;const lo=minKey();if(k<lo)k=lo;U.sel=k;U.manOpen=null;U.exp={};U.capOpen=false;}
 
 /* ---------- veri girişleri ---------- */
-function setMetric(k,f,v){const d=DW(k),b=snap(k),before=S.books.filter(x=>x.done).map(x=>x.id);if(v>0)d[f]=v;else delete d[f];if(f==='pages')allocDay(k);save();
+function setMetric(k,f,v){const d=DW(k),b=snap(k),before=S.books.filter(x=>x.done).map(x=>x.id);if(v>0)d[f]=v;else delete d[f];if(f==='pages')realloc();save();
 if(f==='pages'){const nd=S.books.filter(x=>x.done&&!before.includes(x.id));if(nd.length){const nx=activeBook();toast('"'+nd[nd.length-1].title+'" eridi'+(nx?' → sıradaki: '+nx.title:''));soon();return;}}
 afterChange(k,b);}
 function commitField(el){const f=el.dataset.f,k=U.sel;if(!canEd(k))return;const d=DW(k),raw=el.value;
@@ -1080,8 +1088,9 @@ if(!confirm(er.length+' boş gün geriye dönük mola olarak işaretlensin mi? H
 er.forEach(k=>{DW(k).mola=2;});save();renderAll();toast(er.length+' gün geriye dönük mola · seriler köprülendi');};
 A.bandClose=()=>{S.snooze=Object.assign({},S.snooze||{},{band:todayKey()});save();renderBand();};
 A.bookEarly=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b||b.done)return;
-if(!confirm('"'+b.title+'" eridi sayılsın mı? Kalan sayfası sayılmaz; yeni sayfalar sıradaki kitaba yazılır.'))return;
-b.done=true;delete b.auto;delete b.fin;b.early=todayKey();save();const nx=activeBook();toast('"'+b.title+'" eritildi.'+(nx?' Sıradaki: '+nx.title:''));renderAll();};
+if(!confirm('"'+b.title+'" eridi sayılsın mı? Okuduğun '+fmt0(bookRead(b))+' sayfa bu kitapta kilitlenir; yeni sayfalar sıradaki kitaba yazılır.'))return;
+b.cap=bookRead(b);b.done=true;delete b.auto;delete b.fin;b.early=todayKey();realloc();save();
+const nx=activeBook();toast('"'+b.title+'" eritildi.'+(nx?' Sıradaki: '+nx.title:''));renderAll();};
 A.shClose=()=>{const kd=U.sheetKind;closeSheet();if(kd==='roll'||kd==='long'){U.rollSnooze=Date.now();U.pendStart=null;}};
 
 /* ---------- görünürlük: gece açılış tespiti, ekran kilidi, ayna kaydı ---------- */
@@ -1236,7 +1245,10 @@ case'read':return'MİN '+fmtMin(h.mMin)+' / TAM '+fmtMin(h.mFull)+' sayfa · Pro
 case'body':return'2/3 madde MİN · 3/3 TAM';
 case'sleep':return stPair(S.settings.stage.lv)+' · TAM ≤ +'+tolT(h)+' dk, 0 ihlal, masa hazır · MİN ≤ +'+tolM(h)+' dk, en fazla 1 ihlal';}return'';}
 function realloc(){S.books.forEach(b=>{if(b.auto){b.done=false;delete b.auto;delete b.fin;}});
-Object.keys(S.days).sort().forEach(k=>{const d=S.days[k];if(d.src==='v1')return;if(+d.pages>0)allocDay(k);else delete d.bp;});bookFix();}
+const ks=Object.keys(S.days).filter(k=>S.days[k].src!=='v1').sort();
+ks.forEach(k=>{delete S.days[k].bp;});
+ks.forEach(k=>{if(+S.days[k].pages>0)allocDay(k);});bookFix();}
+function upgrade(){if((+S.ver||1)>=2)return;S.books.forEach(b=>{if(b.done&&b.early&&b.cap==null)b.cap=bookRead(b);});realloc();S.ver=2;}
 function updateDot(){$('#dotAyar').hidden=!(Object.keys(S.days).length>2&&Date.now()-(S.lastBackup||0)>7*864e5);}
 function resetUI(){U.today=todayKey();ensureToday();goDay(U.today);U.rw=null;U.exp={};}
 function booksList(){if(!S.books.length)return'<div class="hint" style="margin:0">Liste boş.</div>';const ab=activeBook();
@@ -1257,7 +1269,7 @@ $('#tab-ayar').innerHTML=`<div class="sec"><span class="lbl g">KAMP AYARLARI</sp
 <button class="btn sm red" style="width:100%;margin-top:12px" data-act="hReset">v2 VARSAYILANLARINA DÖN</button></div>
 <div class="sec"><span class="lbl g">ERİTME LİSTESİ · KİTAP SIRASI</span></div><div class="card"><div>${booksList()}</div>
 <div class="addb"><input class="inp" id="nbT" placeholder="Kitap adı" autocomplete="off"><input class="inp" id="nbP" type="text" inputmode="numeric" placeholder="Sayfa"><button class="btn gl" data-act="bAdd">SIRAYA EKLE</button></div>
-<div class="hint">Yeni kitaplar hedef kitabın (Napolyon) önüne eklenir. Faz 2'de toplam sayfaya ulaşan kitap kendiliğinden erir; taşan sayfalar sıradakine geçer.</div></div>
+<div class="hint">Yeni kitaplar hedef kitabın (Napolyon) önüne eklenir. Faz 2'de toplam sayfaya ulaşan kitap kendiliğinden erir; taşan sayfalar sıradakine geçer. Erken bitirilen kitap, okunan sayfasında kilitlenir.</div></div>
 <div class="sec"><span class="lbl g">KARARTMA DESTEĞİ</span></div><div class="card txt"><p>Uygulama kapalıyken bildirim gönderemez; karartma emrini telefonun kendi araçlarına da ver:</p>
 <p><b>iPhone:</b> Ayarlar › Odak › Uyku → basamağının saatlerini (${stPair(lv)}) planla. Ekran Süresi › Kapalı Kalma Süresi ile gece uygulamaları kilitle.</p>
 <p><b>Android:</b> Ayarlar › Dijital Denge › Uyku vakti modu → gri ekran ve Rahatsız Etmeyin.</p>
@@ -1290,8 +1302,8 @@ if(h.kind==='sleep')th+=`<div class="row2">${fld('e5','TAM toleransı (dk)',tolT
 if(h.kind==='body')th+='<div class="hint">Çelik Beden mekaniktir: 3/3 TAM, 2/3 MİN; elle yalnızca YAPILMADI.</div>';
 openSheet(up(h.identity),`<label class="fl" for="eI">Kimlik</label><input class="inp" id="eI" value="${esc(h.identity)}">${h.kind==='sleep'?'':`<label class="fl" for="eT">Saat bloğu (etiket)</label><input class="inp" id="eT" value="${esc(h.time)}">`}
 <label class="fl" for="eA">Aksiyon</label><input class="inp" id="eA" value="${esc(h.action)}">
-<label class="fl" for="eF">Tam hedef açıklaması</label><textarea class="ta" id="eF">${esc(h.full)}</textarea>
-<label class="fl" for="eM">Minimum açıklaması</label><textarea class="ta" id="eM">${esc(h.min)}</textarea>
+<label class="fl" for="eF">Tam hedef açıklaması <small>(isteğe bağlı)</small></label><textarea class="ta" id="eF">${esc(h.full)}</textarea>
+<label class="fl" for="eM">Minimum açıklaması <small>(isteğe bağlı)</small></label><textarea class="ta" id="eM">${esc(h.min)}</textarea>
 <label class="fl" for="eD">Denetim kriteri</label><input class="inp" id="eD" value="${esc(h.audit)}">
 ${h.kind==='mirror'?`<label class="fl" for="eS">Teknik denetim maddeleri <small>(her satır bir madde)</small></label><textarea class="ta" id="eS">${esc(h.subs.join('\n'))}</textarea>`:''}
 <label class="fl">Eşikler</label>${th}<div class="hint">Değişiklik bugüne ve geleceğe işler; geçmiş günlerin eşikleri donmuştur.</div>`,[{label:'KAYDET',cls:'gold',act:'hSave',id:h.id}],'hedit');};
@@ -1308,11 +1320,13 @@ const b={id:'b'+Date.now().toString(36),title:t.slice(0,120),total:p,start:0,don
 if(fi>=0)S.books.splice(fi,0,b);else S.books.push(b);realloc();save();renderAyar();toast('Eritme listesine eklendi');};
 A.bUp=el=>{const i=S.books.findIndex(b=>b.id===el.dataset.id);if(i>0){const[b]=S.books.splice(i,1);S.books.splice(i-1,0,b);realloc();save();renderAyar();}};
 A.bEdit=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b)return;
-openSheet('KİTAP',`<label class="fl" for="ebT">Kitap adı</label><input class="inp" id="ebT" value="${esc(b.title)}"><div class="row2"><div><label class="fl" for="ebP">Toplam sayfa</label><input class="inp" id="ebP" type="text" inputmode="numeric" value="${b.total||''}"></div><div><label class="fl" for="ebS">Önceden okunan</label><input class="inp" id="ebS" type="text" inputmode="numeric" value="${b.start||''}"></div></div><div class="hint">${bookLine(b)}${b.final?'<br>Hedef kitap: bitiş tahmini için toplam sayfayı gir.':''}</div>`,
+openSheet('KİTAP',`<label class="fl" for="ebT">Kitap adı</label><input class="inp" id="ebT" value="${esc(b.title)}"><div class="row2"><div><label class="fl" for="ebP">Toplam sayfa</label><input class="inp" id="ebP" type="text" inputmode="numeric" value="${b.total||''}"></div><div><label class="fl" for="ebS">Önceden okunan</label><input class="inp" id="ebS" type="text" inputmode="numeric" value="${b.start||''}"></div></div><div class="hint">${bookLine(b)}${b.cap!=null&&b.done?'<br>Erken bitirildi · '+fmt0(b.cap)+' sayfada kilitli.':''}${b.final?'<br>Hedef kitap: bitiş tahmini için toplam sayfayı gir.':''}</div>`,
 [{label:'KAYDET',cls:'gold',act:'bSave',id:b.id},{label:b.done?'TEKRAR AKTİF YAP':'ERİTİLDİ OLARAK İŞARETLE',act:'bToggle',id:b.id}].concat(b.final?[]:[{label:'LİSTEDEN SİL',cls:'red',act:'bDel',id:b.id}]),'book');};
 A.bSave=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b)return;const num=id=>Math.max(0,parseInt(String($('#'+id).value).replace(/\D/g,''),10)||0);
 b.title=$('#ebT').value.trim().slice(0,120)||b.title;b.total=num('ebP');b.start=num('ebS');realloc();save();closeSheet();renderAll();toast('Kitap güncellendi');};
-A.bToggle=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b)return;b.done=!b.done;delete b.auto;delete b.fin;if(b.done)b.early=todayKey();else delete b.early;realloc();save();closeSheet();renderAll();};
+A.bToggle=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b)return;
+if(b.done){b.done=false;delete b.cap;delete b.early;}else{b.cap=bookRead(b);b.done=true;b.early=todayKey();}
+delete b.auto;delete b.fin;realloc();save();closeSheet();renderAll();};
 A.bDel=el=>{const b=S.books.find(x=>x.id===el.dataset.id);if(!b||b.final)return;if(!confirm('"'+b.title+'" listeden silinsin mi? Günlük sayfa toplamları korunur.'))return;S.books=S.books.filter(x=>x.id!==b.id);realloc();save();closeSheet();renderAll();};
 
 /* ---------- göç özeti, ilk açılış, yedek ---------- */
@@ -1331,7 +1345,7 @@ A.migOk=()=>{S.onb=Math.max(+S.onb||0,1);save();closeSheet();};
 A.migShow=()=>showMig();
 A.onbDone=()=>{S.onb=1;save();closeSheet();};
 function doImport(txt){let o;try{o=JSON.parse(txt);}catch(e){toast('Geçersiz yedek — JSON okunamadı');return;}
-if(o&&o.schema==='karargah_v2'){if(!confirm('v2 yedeği yüklensin mi? Mevcut TÜM veri bu yedekle DEĞİŞTİRİLECEK.'))return;S=normalize(o);S.onb=Math.max(+S.onb||0,1);save();closeSheet();resetUI();renderAll();toast('v2 yedeği geri yüklendi');return;}
+if(o&&o.schema==='karargah_v2'){if(!confirm('v2 yedeği yüklensin mi? Mevcut TÜM veri bu yedekle DEĞİŞTİRİLECEK.'))return;S=normalize(o);upgrade();S.onb=Math.max(+S.onb||0,1);save();closeSheet();resetUI();renderAll();toast('v2 yedeği geri yüklendi');return;}
 if(isV1(o)){if(!confirm('v1 yedeği birleştirilsin mi? Faz 2 günlerine dokunulmaz; Faz 2 başlangıcından önceki günler, kitaplar ve manifesto (varsayılansa) eklenir.'))return;
  mergeV1(o,'import');S.onb=Math.max(+S.onb||0,1);save();resetUI();renderAll();showMig();return;}
 toast('Bu bir Karargâh yedeği değil');}
@@ -1385,7 +1399,7 @@ if(/^https?:$/.test(location.protocol)){const base=location.href.split('#')[0].s
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}}
 
 /* ---------- başlat ---------- */
-boot();save();resetUI();pwa();renderAll();
+boot();upgrade();save();resetUI();pwa();renderAll();
 if(S.mig&&!S.mig.seen)showMig();else if(U.noV1&&!S.onb)showOnbNoV1();
 if(S.sleep){slPeek();openSleepFs();}
 checkTimerRoll();
